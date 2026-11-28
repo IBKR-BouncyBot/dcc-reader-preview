@@ -34,8 +34,8 @@ button:disabled { opacity: .46; cursor: default; }
 [hidden] { display: none !important; }
 
 .top { border-bottom: 1px solid var(--steel); background: #191a17; color: var(--chrome); }
-.top-inner, .layout, .bottom { width: min(1400px, calc(100% - 5rem)); margin-inline: auto; }
-.top-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.top-inner, .layout, .bottom { width: min(1940px, calc(100% - clamp(1.25rem, 2.6vw, 3.5rem))); margin-inline: auto; }
+.top-inner { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .identity { display: flex; align-items: center; gap: .85rem; min-width: 0; }
 .book-icon { position: relative; display: block; flex: none; width: 26px; height: 20px; border: 1.5px solid var(--amber); border-radius: 3px; }
 .book-icon::after { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1.5px solid var(--amber); }
@@ -45,27 +45,30 @@ button:disabled { opacity: .46; cursor: default; }
 .tool { border-color: #555044; color: var(--chrome); font-size: .875rem; }
 .tool:hover:not(:disabled), .tool[aria-pressed="true"] { background: #343022; border-color: #ad8b58; }
 
-.layout { display: grid; grid-template-columns: minmax(0, 1.19fr) minmax(0, 1fr); gap: 1.35rem; align-items: start; padding-block: 2.05rem 1.2rem; }
-.paper { min-height: 605px; border: 1px solid var(--paper-border); border-top: 3px solid #c48536; border-radius: 7px; background: var(--paper); display: flex; flex-direction: column; padding: clamp(1.35rem, 3.55vw, 3.7rem) clamp(1.35rem, 4.2vw, 4.45rem) 1.35rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.11fr); gap: clamp(.8rem, 1.5vw, 1.5rem); align-items: start; padding-block: 1rem; }
+.paper { border: 1px solid var(--paper-border); border-top: 3px solid #c48536; border-radius: 7px; background: var(--paper); display: flex; flex-direction: column; padding: clamp(1.1rem, 1.75vw, 2.15rem) clamp(1.15rem, 2vw, 2.75rem) 1.25rem; }
 .paper[data-font="large"] { --reading-size: 1.39rem; }
 .chapter-label { color: #704821; font: 600 .875rem/1.3 var(--label-font); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .55rem; }
-h1 { margin: 0 0 1.15rem; font: 500 clamp(2.05rem, 4vw, 3.4rem)/1.14 var(--book-font); font-optical-sizing: auto; letter-spacing: -.047em; }
-.passage { flex: 1; max-width: 62ch; font: var(--reading-size)/1.67 var(--book-font); font-optical-sizing: auto; }
+h1 { margin: 0 0 .88rem; font: 500 clamp(2rem, 3.15vw, 3.2rem)/1.14 var(--book-font); font-optical-sizing: auto; letter-spacing: -.047em; }
+.passage { flex: 1; max-width: 68ch; font: var(--reading-size)/1.63 var(--book-font); font-optical-sizing: auto; }
 .passage p { margin: 0 0 .83em; overflow-wrap: break-word; }
-.read-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; border-top: 1px solid var(--paper-border); margin-top: 1.35rem; padding-top: 1.05rem; }
+.read-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; border-top: 1px solid var(--paper-border); margin-top: .8rem; padding-top: .68rem; }
 .read-controls .previous { padding-inline: .4rem; font-size: .9rem; color: #5a432e; }
 .read-controls .previous:hover:not(:disabled) { text-decoration: underline; }
 .page-count { text-align: center; color: #615547; font: .875rem/1.35 var(--label-font); }
 .advance { border-color: #2e2820; background: #30251a; color: #fff0d5; font-size: .9rem; }
 .advance:hover:not(:disabled) { background: #554029; }
 
-.art { background: var(--panel); color: var(--chrome); border: 1px solid var(--steel); border-radius: 7px; overflow: hidden; position: sticky; top: 1.25rem; }
-.art-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem .8rem; padding: .92rem 1.14rem; border-bottom: 1px solid var(--steel); }
+.art { background: var(--panel); color: var(--chrome); border: 1px solid var(--steel); border-radius: 7px; overflow: hidden; position: sticky; top: .85rem; }
+.art-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem .8rem; padding: .45rem .95rem; min-height: 55px; border-bottom: 1px solid var(--steel); }
 .art-header h2 { margin: 0; font-size: 1rem; font-weight: 650; }
+.art-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
+.enlarge { border-color: #615745; color: var(--amber); font-size: .875rem; }
+.enlarge:hover { background: #34291d; }
 .mode { color: var(--amber); display: flex; align-items: center; gap: .47rem; font: .875rem/1.35 var(--label-font); }
 .mode::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--amber); transform: rotate(45deg); }
-.stage { min-height: clamp(215px, 27.5vw, 385px); display: grid; place-items: center; background: var(--panel-depth); }
-.stage:has(.waiting) { background: radial-gradient(ellipse at center, #332718 0%, #1d1b15 43%, #151613 83%); }
+.stage { min-height: 195px; display: grid; place-items: center; background: var(--panel-depth); }
+.stage:has(.waiting) { aspect-ratio: 16 / 9; background: radial-gradient(ellipse at center, #332718 0%, #1d1b15 43%, #151613 83%); }
 .stage:has(.figure) { min-height: 0; }
 .waiting { color: var(--muted); display: grid; justify-items: center; gap: .95rem; text-align: center; padding: 1.6rem 1.15rem; }
 .frame-icon { position: relative; display: block; width: 63px; height: 47px; color: #e6a957; background:
@@ -94,17 +97,23 @@ dialog::backdrop { background: #111110bd; }
 .chapter-list button:hover, .chapter-list button[aria-current="location"] { background: #ebddc8; }
 .dialog-header button { border-color: var(--paper-border); }
 .settings-note { margin: .75rem 0 0; color: #615547; font-size: .9rem; }
+.image-viewer { width: min(1720px, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); border: 1px solid #615745; padding: 0; background: var(--panel); color: var(--chrome); }
+.image-viewer .dialog-header { padding: .5rem .75rem; }
+.image-viewer .dialog-header h2 { font: 650 1rem var(--interface-font); }
+.image-viewer .dialog-header button { border-color: #615745; }
+.image-viewer img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 5.25rem); object-fit: contain; background: var(--panel-depth); }
 
-@media (max-width: 980px) {
-  .top-inner, .layout, .bottom { width: calc(100% - 2.5rem); }
-  .layout { gap: 1rem; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; gap: 0; padding-top: .75rem; }
+  .layout[data-inline-art="true"] .paper { border-bottom: 0; border-radius: 7px 7px 0 0; padding-bottom: .85rem; }
+  .art { position: static; display: flex; flex-direction: column; border-color: var(--paper-border); border-radius: 0; }
+  .art-header { order: 1; min-height: 0; border-bottom: 0; justify-content: flex-end; }
+  .art-header h2, .mode, .art:has(.waiting) { display: none; }
+  .stage { min-height: 0; }
+  .layout > .read-controls { margin: 0; padding: .65rem .95rem; background: var(--paper); border: 1px solid var(--paper-border); border-top: 0; border-radius: 0 0 7px 7px; }
 }
-@media (max-width: 735px) {
-  .top-inner, .layout, .bottom { width: calc(100% - 1.55rem); }
-  .layout { grid-template-columns: 1fr; padding-top: 1rem; }
-  .paper { min-height: 0; }
-  .art { position: static; }
-  .stage { min-height: 155px; }
+@media (max-width: 360px) {
+  .art-actions { width: 100%; justify-content: space-between; }
 }
 @media (max-width: 430px) {
   .top-inner { gap: .45rem; }
@@ -140,14 +149,21 @@ dialog::backdrop { background: #111110bd; }
     <p class="chapter-label" id="volume">Book 1</p>
     <h1 id="heading" tabindex="-1">Chapter 1</h1>
     <div class="passage" id="passage"></div>
-    <nav class="read-controls" aria-label="Page controls">
+    <div id="passage-end" aria-hidden="true" style="height:1px"></div>
+    <nav class="read-controls" id="read-controls" aria-label="Page controls">
       <button class="previous" id="previous" type="button">Previous</button>
       <span class="page-count" id="page-count" aria-live="polite"></span>
       <button class="advance" id="advance" type="button">Finished this page</button>
     </nav>
   </article>
   <aside class="art" id="art" aria-labelledby="art-title">
-    <div class="art-header"><h2 id="art-title">Illustration</h2><span class="mode">Spoiler protection on</span></div>
+    <div class="art-header">
+      <h2 id="art-title">Illustration</h2>
+      <div class="art-actions">
+        <span class="mode">Spoiler protection on</span>
+        <button type="button" id="enlarge" class="enlarge" aria-haspopup="dialog" hidden>Enlarge</button>
+      </div>
+    </div>
     <div class="stage" id="stage" aria-live="polite">
       <div class="waiting"><span class="frame-icon" aria-hidden="true"></span><p>Illustrations appear after you finish the relevant passage.</p></div>
     </div>
@@ -162,28 +178,51 @@ dialog::backdrop { background: #111110bd; }
   </nav>
   <p class="settings-note">Opening a chapter does not mark its pages read.</p>
 </dialog>
+<dialog id="image-viewer" class="image-viewer" aria-labelledby="viewer-heading">
+  <div class="dialog-header"><h2 id="viewer-heading">Illustration</h2><form method="dialog"><button>Close</button></form></div>
+  <div id="viewer-picture"></div>
+</dialog>
 <template id="waiting"><div class="waiting"><span class="frame-icon" aria-hidden="true"></span><p>Illustrations appear after you finish the relevant passage.</p></div></template>
 <script>
 "use strict";
 const pages = [
-  { chapter: 1, paragraphs: [
-    "Snow filled the footprints almost as quickly as he made them. It blew level past the streetlights and rattled against the glass of the empty shelter.",
-    "He stopped where the pavement narrowed. The wind had covered most of the curb, but a little oval of asphalt still showed through. He watched the next flurry settle over it.",
-    "Somewhere beyond the drift, he heard a sound too small to be the wind. He waited until he heard it again."
-  ] },
-  { chapter: 1, paragraphs: [
-    "The sound came from beside his boot. A small cat pulled itself out of the drift and stood there shaking snow from its whiskers.",
-    "He crouched and held out a hand. The cat caught the leather of his coat with one pale paw and climbed against his chest. He put his hand under its weight and felt it settle.",
-    "He looked up. There was a speck of orange light far across the snow, so distant that for a moment he thought it might be a reflection. The cat looked the same way."
-  ] },
-  { chapter: 1, paragraphs: [
-    "He waited for the light to shift. It held steady while the snow thickened around it.",
-    "The road curved gently downhill. He took the smaller of the two paths at the bend, walking slowly enough to keep his feet beneath him."
-  ] },
-  { chapter: 2, paragraphs: [
-    "By morning the wind had dropped. Meltwater ran beneath the ice at the edge of the pavement. He could hear it before he could see it.",
-    "The shelter at the end of the lane had a dry bench and a roof. He sat for a moment and let the quiet settle."
-  ] }
+  {
+    "chapter": 1,
+    "paragraphs": [
+      "By the time Arlen locked the repair shop, snow had covered the pavement clear to the curb. He stood beneath the awning with a paper parcel under one arm, waiting for his eyes to adjust. Across the street, the laundromat had left its ceiling lights on. A blue sock lay on the floor beside the last machine.",
+      "Inside the parcel was a child’s boot with a new heel. The woman who ran the ferry landing had brought it in that morning. Her granddaughter needed it for school, and Arlen had said he would drop it off on his way home. He had meant to leave twenty minutes ago. The old nails had taken longer to pull than he’d reckoned.",
+      "At the corner, the wind came straight up from the water. He tucked the parcel inside his leather coat and started down toward the quay. A delivery van had left two dark tracks in the road, already filling in. Arlen followed them as far as the shuttered fruit stand, where he heard the sudden scrape of a wooden crate."
+    ]
+  },
+  {
+    "chapter": 1,
+    "paragraphs": [
+      "A cat crouched beneath the fruit stand’s bottom shelf. One of the empty crates had tipped against the wall, leaving a triangle of dry pavement just large enough for it to sit on. When Arlen bent down, it drew its paws in closer.",
+      "He squatted on his heels and slid the crate a little sideways. The cat watched his hand for a while. Then it put one paw on his boot, as if testing whether it would hold. Snow had worked into the fur between its ears. He could feel it shivering when he slipped a hand under its chest.",
+      "He tucked the parcel deeper inside his coat and lifted the cat. It climbed halfway up his sleeve before settling into the crook of his arm, heavy and warm through the leather. A few grains of snow clung to its whiskers.",
+      "At the foot of the street, the quay disappeared into the weather. Beyond it, a single orange point shone low over the water. Arlen stood watching it for a moment while the cat shifted its weight against his wrist."
+    ]
+  },
+  {
+    "chapter": 1,
+    "paragraphs": [
+      "The orange light came from a lantern hanging under the ferry office’s awning. Each time the wind swung it, a little color moved across the snow on the steps. As Arlen reached the railing, the door opened and the woman from the landing leaned out with a broom in her hand.",
+      "She saw the cat first. “How far did she get?”",
+      "“The fruit stand.”",
+      "“That’s the farthest yet.” She propped the broom against the doorframe and reached out. The cat turned its face toward her voice, then burrowed deeper into Arlen’s elbow.",
+      "Inside, the office smelled of wet rope and coffee. A radio muttered beside a jar of pencils. The woman spread a towel on the counter and Arlen lowered his arm until the cat stepped off. It shook itself hard enough to scatter water onto a stack of timetables, then began washing one paw.",
+      "Arlen unbuttoned his coat and took out the boot. The paper had gone soft where it rested against his chest. He set the parcel on the dry end of the counter and pushed it toward her."
+    ]
+  },
+  {
+    "chapter": 2,
+    "paragraphs": [
+      "The woman unwrapped the boot and pressed her thumb against the heel. On the other side of the office sat its mate, still muddy along the sole. She put them together on the radiator and turned each one so it could dry inside.",
+      "While she poured the coffee, Arlen watched the cat make a slow circuit of the counter. It nosed his gloves, climbed onto the lid of the cashbox, and settled with its paws beneath it. The woman set his cup a little farther away.",
+      "The snow had eased by the time he went out again. He could see the fruit stand from the foot of the hill and, beyond it, the lit windows above the repair shop. His footprints down the street had almost filled in. He walked back up along the tracks the van had left, taking care where the snow had hardened over the cobbles.",
+      "At the corner he glanced back. The lantern was still swinging over the steps. Through the office window, he could just make out the two small boots side by side."
+    ]
+  }
 ];
 const imagePage = 1;
 const storageKey = "dccIllustratedReaderReview.v1";
@@ -196,6 +235,14 @@ const passage = document.querySelector("#passage");
 const paper = document.querySelector(".paper");
 const font = document.querySelector("#font");
 const waiting = document.querySelector("#waiting");
+const enlarge = document.querySelector("#enlarge");
+const imageViewer = document.querySelector("#image-viewer");
+const viewerPicture = document.querySelector("#viewer-picture");
+const layout = document.querySelector(".layout");
+const art = document.querySelector("#art");
+const readControls = document.querySelector("#read-controls");
+const passageEnd = document.querySelector("#passage-end");
+const mobile = matchMedia("(max-width: 800px)");
 
 function readSaved() {
   try { return JSON.parse(localStorage.getItem(storageKey)) || {}; }
@@ -215,11 +262,32 @@ function save() {
 }
 
 function imageIsVisible() {
-  return page === imagePage && pages.slice(0, imagePage + 1).every((_, index) => finished.has(index));
+  if (page !== imagePage || !finished.has(page)) return false;
+  return mobile.matches || pages.slice(0, imagePage).every((_, index) => finished.has(index));
+}
+
+const readEnd = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting || !mobile.matches || page !== imagePage || finished.has(page)) return;
+  readEnd.disconnect();
+  finished.add(page);
+  save();
+  renderArt();
+}, { rootMargin: "0px 0px -24px 0px", threshold: 1 });
+
+function placeArtAndControls() {
+  const inlineArtPage = mobile.matches && page === imagePage;
+  layout.dataset.inlineArt = String(inlineArtPage);
+  art.hidden = mobile.matches && !inlineArtPage;
+  const destination = inlineArtPage ? layout : paper;
+  if (readControls.parentElement !== destination) destination.append(readControls);
+  readEnd.disconnect();
+  if (inlineArtPage && !finished.has(page)) readEnd.observe(passageEnd);
 }
 
 function renderArt() {
-  if (imageIsVisible()) {
+  const revealed = imageIsVisible();
+  enlarge.hidden = !revealed;
+  if (revealed) {
     if (stage.querySelector("figure")) return;
     const figure = document.createElement("figure");
     figure.className = "figure";
@@ -252,7 +320,8 @@ function render() {
     advance.textContent = "Preview complete";
     advance.disabled = true;
   } else {
-    advance.textContent = finished.has(page) ? "Next page" : "Finished this page";
+    advance.textContent = page === pages.length - 1 && mobile.matches ? "Finish preview" :
+      mobile.matches || finished.has(page) ? "Next page" : "Finished this page";
   }
   paper.dataset.font = larger ? "large" : "standard";
   font.setAttribute("aria-pressed", String(larger));
@@ -260,6 +329,7 @@ function render() {
     if (pages[Number(button.dataset.page)].chapter === current.chapter) button.setAttribute("aria-current", "location");
     else button.removeAttribute("aria-current");
   }
+  placeArtAndControls();
   renderArt();
 }
 
@@ -285,8 +355,21 @@ font.addEventListener("click", () => {
   font.setAttribute("aria-pressed", String(larger));
   save();
 });
+enlarge.addEventListener("click", () => {
+  const picture = stage.querySelector("img");
+  if (!picture) return;
+  viewerPicture.replaceChildren(picture.cloneNode());
+  imageViewer.showModal();
+});
+imageViewer.addEventListener("close", () => viewerPicture.replaceChildren());
 previous.addEventListener("click", () => go(page - 1));
+mobile.addEventListener("change", render);
 advance.addEventListener("click", () => {
+  if (mobile.matches && page < pages.length - 1) {
+    if (page !== imagePage) finished.add(page);
+    go(page + 1);
+    return;
+  }
   if (finished.has(page)) {
     go(page + 1);
     return;
@@ -295,9 +378,6 @@ advance.addEventListener("click", () => {
   save();
   if (imageIsVisible() || page === pages.length - 1) {
     render();
-    if (imageIsVisible() && matchMedia("(max-width:735px)").matches) {
-      document.querySelector("#art").scrollIntoView({ block: "nearest" });
-    }
     return;
   }
   go(page + 1);
